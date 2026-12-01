@@ -1,8 +1,8 @@
-import { buildMembersTable, dayTopClickedHandler } from "./builder";
+import { buildMembersTable, dayTipClickedHandler } from "./builder";
 import { TableActionMode } from "./models" ;
 import "./builders/tableActionsRadioButtons" ;
 import { userData } from "../authorizationGuard";
-import { initActionButtonsPanel } from "./builders/tableActionsRadioButtons";
+import { TableActionsRadioButtons } from "./builders/tableActionsRadioButtons";
 
 
 
@@ -10,12 +10,15 @@ import { initActionButtonsPanel } from "./builders/tableActionsRadioButtons";
 export let currentActionMode : TableActionMode = TableActionMode.ConfirmPayment ;
 export function setCurrentActionMode ( newMode: TableActionMode ) { currentActionMode = newMode ; }
 
+export const tableActionsRadioButtons = new TableActionsRadioButtons () ;
+
 const wao = document.querySelector ( "#saveChanges" ) as HTMLButtonElement ;
 wao.onclick = function (event) {
-    dayTopClickedHandler.sendChanges () ; console.log ( event) ; }
+    dayTipClickedHandler.sendChanges () ; console.log ( event) ; }
 
 if ( userData.userID != -1 )
 { 
-    initActionButtonsPanel () ;
+    tableActionsRadioButtons.initActionButtonsPanel () ;
+    tableActionsRadioButtons.initActionDescription () ;
     await buildMembersTable () ;
 }

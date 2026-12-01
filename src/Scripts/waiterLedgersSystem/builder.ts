@@ -6,7 +6,7 @@ import { TableActionMode, type WaiterPaymentState } from "./models.ts"
 import { currentActionMode } from "./waiterLedgersSystem.ts";
 import { DayTipClickedHandler } from "./dayTipClickedHandler.ts";
 
-export const dayTopClickedHandler = new DayTipClickedHandler();
+export const dayTipClickedHandler = new DayTipClickedHandler();
 
 export let waitersDebtTable : TableInstance < WaiterPaymentState > ;
 
@@ -95,7 +95,7 @@ function createPaymentColumns ( members: WaiterPaymentState[] ) : TableColumn < 
                 {
                     case TableActionMode.ConfirmPayment:
                     {
-                        dayTopClickedHandler.toggleCell(
+                        dayTipClickedHandler.toggleCell(
                             payment.dayNumber,
                             payment.monthNumber,
                             member.waiterId,
